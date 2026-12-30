@@ -1,0 +1,35 @@
+{
+  "name": "physx-wasm-docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
+    "lint": "eslint . && prettier --check .",
+    "preview": "vite preview",
+    "fonts": "ludic-canvas fonts --config ludic-canvas.fonts.json",
+    "predev": "npm run fonts",
+    "prebuild": "npm run fonts"
+  },
+  "dependencies": {
+    "ludic-canvas": "0.11.0",
+    "react": "19.3.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.5",
+    "@fontsource/ibm-plex-mono": "6.0.2",
+    "@fontsource/inter": "6.0.2",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.4",
+    "eslint": "9.39.5",
+    "eslint-plugin-react": "7.37.5",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "playwright-core": "1.66.1",
+    "prettier": "3.10.3",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.79.0",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  }
+}

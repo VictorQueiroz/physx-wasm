@@ -1,0 +1,15 @@
+{
+  "output": "public/fonts",
+  "fonts": [
+    {
+      "name": "inter",
+      "source": "node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2",
+      "size": 48
+    },
+    {
+      "name": "mono",
+      "source": "node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2",
+      "size": 48
+    }
+  ]
+}
