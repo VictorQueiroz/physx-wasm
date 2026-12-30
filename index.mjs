@@ -10,7 +10,13 @@ async function reactor() {
     throw new Error("Unexpected non-WASI import");
   }
   const wasi = new WASI({ version: "preview1", args: [], env: {}, returnOnExit: true });
-  const instance = await WebAssembly.instantiate(module, { wasi_snapshot_preview1: wasi.wasiImport });
+  // Keep a JS call frame between WASM and native fd_write. Direct calls on
+  // Node 22 can crash during GC while WASI allocates output buffers.
+  const imports = {
+    ...wasi.wasiImport,
+    fd_write: (...args) => wasi.wasiImport.fd_write(...args),
+  };
+  const instance = await WebAssembly.instantiate(module, { wasi_snapshot_preview1: imports });
   wasi.initialize(instance);
   return instance.exports;
 }
