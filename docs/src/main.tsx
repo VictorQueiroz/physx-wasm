@@ -1,3 +1,4 @@
+import { Example } from "./trials/Example";
 import { useSyncExternalStore } from "react";
 import { createUI, ScrollArea, View, Text, Button } from "ludic-canvas";
 import { Diagram } from "./diagram";
@@ -31,7 +32,7 @@ function App() {
     >
       {Object.entries(pages).map(([id, label], i) => (
         <View key={id}>
-          {wide && (i === 0 || i === 2) && (
+          {wide && (i === 0 || i === 2 || id === "example") && (
             <Text
               style={{
                 color: muted,
@@ -43,7 +44,7 @@ function App() {
                 marginBottom: 12,
               }}
             >
-              {i === 0 ? "GUIDE" : "REFERENCE"}
+              {i === 0 ? "GUIDE" : id === "example" ? "EXAMPLES" : "REFERENCE"}
             </Text>
           )}
           <Button
@@ -134,14 +135,30 @@ function App() {
             }}
           >
             <Text style={{ color: muted, fontSize: 15 }}>
-              Documentation / {pages[page]}
+              {page === "example" ? "Examples" : "Documentation"} /{" "}
+              {pages[page]}
             </Text>
             {page !== "start" && (
               <Text style={{ color: ink, fontSize: 34, weight: 0.075 }}>
                 {pages[page]}
               </Text>
             )}
-            <Guide page={page} width={width} />
+            {page === "example" ? (
+              <Example width={width} />
+            ) : (
+              <Guide page={page} width={width} />
+            )}
+            {page === "start" && (
+              <View style={{ alignSelf: "flex-start" }}>
+                <Action
+                  active
+                  label="Examples: Pallet drop"
+                  run={() => {
+                    location.hash = "example";
+                  }}
+                />
+              </View>
+            )}
           </View>
         </ScrollArea>
       </View>

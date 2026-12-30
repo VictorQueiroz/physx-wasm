@@ -118,7 +118,7 @@ export function Guide({
   page,
   width,
 }: {
-  page: keyof typeof pages;
+  page: Exclude<keyof typeof pages, "example">;
   width: number;
 }) {
   if (page === "api")
