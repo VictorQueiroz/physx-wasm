@@ -22,7 +22,7 @@ try {
 Each world owns an isolated reactor with a floor at y = 0 and gravity of −9.81 m/s².
 Boxes take center coordinates in meters and an optional half extent (default 0.5).
 Step in seconds (default 1/120, range 0.000001–0.1). Dispose invalidates all body handles.
-Use Node 22 or newer; Node may warn about experimental WASI support.
+Use the latest Node.js LTS (`nvm install`); Node 22 and 24 remain compatibility targets; Node may warn about experimental WASI support.
 The JavaScript surface is not a binding for the full C++ SDK. The raw module is exported
 as `@victorqueiroz/physx-wasm/physx-wasm.wasm` for hosts providing WASI Preview 1.
 The packaged build dispatches tasks inline and does not include GPU or debugger support.

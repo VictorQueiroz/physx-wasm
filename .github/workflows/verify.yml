@@ -8,7 +8,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
-        node: [22, 24, 26]
+        node: [22, 24, "lts/*"]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     steps:
@@ -25,7 +25,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
-          node-version: 24
+          node-version-file: .nvmrc
       - run: |
           gh release download wasi-sdk-34 -R WebAssembly/wasi-sdk -p wasi-sdk-34.0-x86_64-linux.tar.gz
           echo 'b761e3a0721dbae9c09a0059e5fdb2bf917d1b4a8a7b430fb3b5aafb0984b2c4  wasi-sdk-34.0-x86_64-linux.tar.gz' | sha256sum -c
