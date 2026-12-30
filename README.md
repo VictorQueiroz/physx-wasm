@@ -3,11 +3,11 @@
 Run PhysX CPU simulations in a WASI Preview 1 WebAssembly reactor. The npm package includes the compiled module, a small Node ESM API and TypeScript declarations. No compiler or install script is required.
 
 ```sh
-npm install github:VictorQueiroz/physx-wasm
+npm install @physx-wasm/core
 ```
 
 ```js
-import { createWorld } from "@victorqueiroz/physx-wasm";
+import { createWorld } from "@physx-wasm/core";
 
 const world = await createWorld();
 try {
@@ -24,7 +24,7 @@ Boxes take center coordinates in meters and an optional half extent (default 0.5
 Step in seconds (default 1/120, range 0.000001–0.1). Dispose invalidates all body handles.
 Use the latest Node.js LTS (`nvm install`); Node 22 and 24 remain compatibility targets; Node may warn about experimental WASI support.
 The JavaScript surface is not a binding for the full C++ SDK. The raw module is exported
-as `@victorqueiroz/physx-wasm/physx-wasm.wasm` for hosts providing WASI Preview 1.
+as `@physx-wasm/core/physx-wasm.wasm` for hosts providing WASI Preview 1.
 The packaged build dispatches tasks inline and does not include GPU or debugger support.
 
 ## Verification

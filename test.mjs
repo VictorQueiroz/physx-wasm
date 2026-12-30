@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { createWorld, verify } from "@victorqueiroz/physx-wasm";
+import { createWorld, verify } from "@physx-wasm/core";
 
 await verify();
 const [a, b] = await Promise.all([createWorld(), createWorld()]);
