@@ -1,0 +1,20 @@
+import assert from "node:assert/strict";
+import { createWorld, verify } from "@victorqueiroz/physx-wasm";
+
+await verify();
+const [a, b] = await Promise.all([createWorld(), createWorld()]);
+const box = a.addBox(0, 10, 0);
+const other = b.addBox(1, 2, 3);
+assert.throws(() => a.step(NaN), RangeError);
+assert.throws(() => b.addBox(0, 0, 0, 0), RangeError);
+for (let i = 0; i < 60; ++i) a.step();
+assert.ok(Math.abs(box.position()[1] - 8.774) < 0.05);
+for (let i = 0; i < 480; ++i) a.step();
+assert.ok(Math.abs(box.position()[1] - 0.5) < 0.02);
+assert.deepEqual(other.position(), [1, 2, 3]);
+a.dispose();
+a.dispose();
+assert.throws(() => box.position(), /disposed/);
+b.step();
+assert.ok(other.position()[1] < 2);
+b.dispose();

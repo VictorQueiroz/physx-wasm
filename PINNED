@@ -1,0 +1,2 @@
+PHYSX_REPOSITORY=https://github.com/NVIDIA-Omniverse/PhysX.git
+PHYSX_COMMIT=b97365c6ddb32fda8469bc788ec18024862b0368

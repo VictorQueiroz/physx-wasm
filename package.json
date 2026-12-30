@@ -1,0 +1,15 @@
+{
+  "name": "@victorqueiroz/physx-wasm",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "PhysX CPU physics compiled to a WASI Preview 1 reactor",
+  "repository": "github:VictorQueiroz/physx-wasm",
+  "engines": { "node": ">=22" },
+  "files": ["index.mjs", "index.d.ts", "physx-wasm.wasm", "NOTICE"],
+  "exports": {
+    ".": { "types": "./index.d.ts", "default": "./index.mjs" },
+    "./physx-wasm.wasm": "./physx-wasm.wasm"
+  },
+  "scripts": { "test": "sh test.sh" }
+}
