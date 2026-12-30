@@ -10,9 +10,12 @@
     "preview": "vite preview",
     "fonts": "ludic-canvas fonts --config ludic-canvas.fonts.json",
     "predev": "npm run fonts",
-    "prebuild": "npm run fonts"
+    "prebuild": "npm run fonts",
+    "smoke": "node --experimental-strip-types smoke.ts"
   },
   "dependencies": {
+    "@bjorn3/browser_wasi_shim": "0.4.2",
+    "@physx-wasm/core": "0.1.0",
     "ludic-canvas": "0.11.0",
     "react": "19.3.1"
   },

@@ -22,3 +22,8 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+      - name: Check worker modes and graceful fallback in Chrome
+        run: |
+          npm run preview -- --strictPort &
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://localhost:4173/ >/dev/null
+          npm run smoke
